@@ -1,0 +1,17 @@
+.panel {
+  padding: 28px;
+  background-color: #fff;
+  border: 1px solid #e3e7ef;
+  border-radius: 12px;
+}
+
+.panelTitle {
+  margin-bottom: 20px;
+  font-size: 22px;
+}
+
+@media (max-width: 600px) {
+  .panel {
+    padding: 20px 16px;
+  }
+}

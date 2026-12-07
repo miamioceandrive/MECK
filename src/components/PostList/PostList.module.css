@@ -1,0 +1,28 @@
+.postList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.emptyText {
+  padding: 40px 0;
+  text-align: center;
+  color: #6b7385;
+}
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 24px;
+}
+
+.paginationInfo {
+  font-size: 14px;
+  color: #6b7385;
+}
+
+.paginationButtons {
+  display: flex;
+  gap: 8px;
+}
