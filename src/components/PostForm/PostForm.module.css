@@ -1,0 +1,53 @@
+.postForm {
+  position: sticky;
+  top: 96px;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.input,
+.textarea {
+  padding: 10px 12px;
+  font-size: 15px;
+  border: 1px solid #e3e7ef;
+  border-radius: 8px;
+  background-color: #f5f7fb;
+}
+
+.input:focus,
+.textarea:focus {
+  outline: none;
+  border-color: #3d63dd;
+  background-color: #fff;
+}
+
+.textarea {
+  resize: vertical;
+}
+
+.error {
+  font-size: 13px;
+  color: #d64545;
+}
+
+@media (max-width: 900px) {
+  .postForm {
+    position: static;
+    order: -1;
+  }
+}

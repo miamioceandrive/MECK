@@ -2,7 +2,7 @@ import Button from '../Button/Button'
 import styles from './Post.module.css'
 
 function Post({ post, onDelete }) {
-  const { id, author, title, body } = post
+  const { id, author, title, text } = post
 
   return (
     <article className={styles.post}>
@@ -13,7 +13,7 @@ function Post({ post, onDelete }) {
 
       <div className={styles.postContent}>
         <h3 className={styles.postTitle}>{title}</h3>
-        <p className={styles.postText}>{body}</p>
+        <p className={styles.postText}>{text}</p>
       </div>
 
       <div className={styles.postActions}>
