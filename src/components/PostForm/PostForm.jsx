@@ -8,12 +8,18 @@ function PostForm({ onAdd }) {
     register,
     handleSubmit,
     reset,
-    formState: { errors },
+    setError,
+    formState: { errors, isSubmitting },
   } = useForm()
 
-  const onSubmit = (data) => {
-    onAdd(data)
-    reset()
+  const onSubmit = async (data) => {
+    try {
+      await onAdd(data)
+      reset()
+    } catch (error) {
+      console.error('Ошибка при отправке данных', error)
+      setError('root.server', { message: 'Не удалось отправить пост. Попробуйте ещё раз.' })
+    }
   }
 
   return (
@@ -50,7 +56,11 @@ function PostForm({ onAdd }) {
             {errors.text && <p className={styles.error}>{errors.text.message}</p>}
           </div>
 
-          <Button type="submit">Опубликовать</Button>
+          {errors.root?.server && <p className={styles.error}>{errors.root.server.message}</p>}
+
+          <Button type="submit" disabled={isSubmitting}>
+            {isSubmitting ? 'Отправка…' : 'Опубликовать'}
+          </Button>
         </form>
       </Panel>
     </div>

@@ -6,7 +6,7 @@ import styles from './PostList.module.css'
 
 const POSTS_PER_PAGE = 3
 
-function PostList({ posts, onDelete }) {
+function PostList({ posts, isLoading, error, onDelete }) {
   const [page, setPage] = useState(1)
 
   const totalPages = Math.max(1, Math.ceil(posts.length / POSTS_PER_PAGE))
@@ -16,7 +16,11 @@ function PostList({ posts, onDelete }) {
 
   return (
     <Panel title="Список постов">
-      {visiblePosts.length > 0 ? (
+      {isLoading ? (
+        <p className={styles.emptyText}>Загрузка постов…</p>
+      ) : error ? (
+        <p className={`${styles.emptyText} ${styles.errorText}`}>{error}</p>
+      ) : visiblePosts.length > 0 ? (
         <ul className={styles.postList}>
           {visiblePosts.map((post) => (
             <li key={post.id}>

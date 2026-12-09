@@ -2,7 +2,7 @@ import Button from '../Button/Button'
 import styles from './Post.module.css'
 
 function Post({ post, onDelete }) {
-  const { id, author, title, text } = post
+  const { id, author = 'Я', title, text } = post
 
   return (
     <article className={styles.post}>

@@ -1,58 +1,45 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
+import { createPost, deletePost, getPosts } from './api/posts'
 import Header from './components/Header/Header'
 import PostForm from './components/PostForm/PostForm'
 import PostList from './components/PostList/PostList'
 import styles from './App.module.css'
 
-const initialPosts = [
-  {
-    id: 1,
-    author: 'Анна',
-    title: 'Всем привет',
-    text: 'Это мой первый пост.',
-  },
-  {
-    id: 2,
-    author: 'Дима',
-    title: 'Хорошая погода',
-    text: 'Сегодня тепло, иду гулять.',
-  },
-  {
-    id: 3,
-    author: 'Маша',
-    title: 'Новая песня',
-    text: 'Нашла классный трек, слушаю весь день.',
-  },
-  {
-    id: 4,
-    author: 'Олег',
-    title: 'Выходные',
-    text: 'Кто идёт в кино в субботу?',
-  },
-]
-
 function App() {
-  const [posts, setPosts] = useState(initialPosts)
+  const [posts, setPosts] = useState([])
+  const [isLoading, setIsLoading] = useState(true)
+  const [error, setError] = useState(null)
 
-  const addPost = (data) => {
-    const newPost = {
-      id: posts.length > 0 ? Math.max(...posts.map((post) => post.id)) + 1 : 1,
-      author: 'Я',
-      title: data.title,
-      text: data.text,
-    }
+  useEffect(() => {
+    getPosts()
+      .then((data) => setPosts(data.reverse()))
+      .catch((err) => {
+        console.error('Ошибка при загрузке постов', err)
+        setError('Не удалось загрузить посты')
+      })
+      .finally(() => setIsLoading(false))
+  }, [])
+
+  const addPost = async (data) => {
+    const newPost = await createPost({ title: data.title, text: data.text })
     setPosts((current) => [newPost, ...current])
   }
 
-  const deletePost = (id) => {
-    setPosts((current) => current.filter((post) => post.id !== id))
+  const removePost = async (id) => {
+    try {
+      await deletePost(id)
+      setPosts((current) => current.filter((post) => post.id !== id))
+    } catch (err) {
+      console.error('Ошибка при удалении поста', err)
+      alert('Не удалось удалить пост')
+    }
   }
 
   return (
     <>
       <Header />
       <main className={styles.container}>
-        <PostList posts={posts} onDelete={deletePost} />
+        <PostList posts={posts} isLoading={isLoading} error={error} onDelete={removePost} />
         <PostForm onAdd={addPost} />
       </main>
     </>
